@@ -2,8 +2,8 @@
 
 A minimal [Strapi 5](https://strapi.io) API, built as one half of a two-repo Railway project (the other half is [`nextjs-ui`](https://github.com/omawhite/nextjs-ui)).
 
-- One content type, **Article** (`title`, `slug`, `summary`, `body`).
-- On startup, `src/index.ts` grants the **Public** role `find` and `findOne` on articles, so the UI can read `GET /api/articles` without a token, and seeds two sample articles if the table is empty.
+- Two content types: **Article** (`title`, `slug`, `summary`, `body`, `tags`) and **Tag** (`name`, `slug`), with a many-to-many relation between them. Fetch an article's tags with `?populate=tags`.
+- On startup, `src/index.ts` grants the **Public** role `find` and `findOne` on articles and tags, so the UI can read `GET /api/articles?populate=tags` without a token. It seeds two sample articles if the articles table is empty, and a few sample tags (attached to those articles) if the tags table is empty.
 - Uses **SQLite** locally and **Postgres** whenever `DATABASE_URL` is set.
 
 ## Run locally
